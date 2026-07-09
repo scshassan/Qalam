@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qalam — Academic Proofreading &amp; Editing / قلم — التدقيق والتحرير الأكاديمي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;600&family=Markazi+Text:wght@500;600;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c2430;
+    --paper:#f1e6d3;
+    --paper-deep:#e6d7ba;
+    --paper-line:#d8c7a3;
+    --gold:#a9822f;
+    --red:#9c3b3b;
+    --charcoal:#3a352c;
+    --muted:#7d7361;
+    --serif-en:'Source Serif 4', serif;
+    --sans-en:'Inter', sans-serif;
+    --hand-en:'Caveat', cursive;
+    --serif-ar:'Markazi Text', serif;
+    --sans-ar:'Cairo', sans-serif;
+    --max:1120px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--charcoal);
+    font-family:var(--sans-en);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body.show-ar{ direction:rtl; font-family:var(--sans-ar); }
+  body.show-ar [lang="en"]{ display:none !important; }
+  body:not(.show-ar) [lang="ar"]{ display:none !important; }
+  body.show-ar h1, body.show-ar h2, body.show-ar h3, body.show-ar .disp{ font-family:var(--serif-ar); }
+  body:not(.show-ar) h1, body:not(.show-ar) h2, body:not(.show-ar) h3, body:not(.show-ar) .disp{ font-family:var(--serif-en); }
+  body.show-ar .hand{ font-family:var(--sans-ar); font-style:normal; }
+
+  a{color:inherit;}
+  ul{margin:0;padding:0;list-style:none;}
+
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 28px;}
+
+  /* subtle paper texture via layered gradients */
+  body{
+    background-image:
+      radial-gradient(ellipse at top left, rgba(255,255,255,0.25), transparent 60%),
+      repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(60,50,20,0.035) 28px);
+  }
+
+  /* ---------- NAV ---------- */
+  header.site{
+    position:sticky; top:0; z-index:50;
+    background:rgba(241,230,211,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--paper-line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 28px;
+  }
+  .brand{ display:flex; align-items:center; gap:10px; font-family:var(--serif-en); font-weight:600; font-size:1.35rem; letter-spacing:0.02em; }
+  body.show-ar .brand{ font-family:var(--serif-ar); font-size:1.6rem;}
+  .brand svg{ width:26px; height:26px; flex-shrink:0; }
+  nav.links{ display:flex; gap:32px; font-size:0.95rem; }
+  nav.links a{ text-decoration:none; color:var(--charcoal); position:relative; padding-bottom:3px;}
+  nav.links a:hover{ color:var(--red); }
+  .nav-right{ display:flex; align-items:center; gap:18px; }
+  .lang-toggle{
+    display:flex; border:1px solid var(--charcoal); border-radius:999px; overflow:hidden;
+    font-size:0.82rem; font-weight:600;
+  }
+  .lang-toggle button{
+    border:none; background:transparent; padding:7px 15px; cursor:pointer;
+    color:var(--charcoal); font-family:inherit;
+  }
+  .lang-toggle button.active{ background:var(--ink); color:var(--paper); }
+  .btn{
+    display:inline-block; padding:11px 22px; border-radius:3px;
+    text-decoration:none; font-weight:600; font-size:0.92rem;
+    border:1px solid var(--ink); transition:all .15s ease;
+  }
+  .btn-primary{ background:var(--ink); color:var(--paper); }
+  .btn-primary:hover{ background:var(--red); border-color:var(--red); }
+  .btn-ghost{ background:transparent; color:var(--ink); }
+  .btn-ghost:hover{ background:var(--ink); color:var(--paper); }
+  .nav-phone{ font-size:0.9rem; font-weight:600; text-decoration:none; color:var(--ink); white-space:nowrap; }
+  .nav-phone:hover{ color:var(--red); }
+
+  @media (max-width:900px){
+    nav.links{ display:none; }
+  }
+  @media (max-width:640px){
+    .nav-phone{ display:none; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{ padding:76px 0 40px; }
+  .hero-grid{ display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center; }
+  @media (max-width:880px){ .hero-grid{ grid-template-columns:1fr; } }
+
+  .eyebrow{
+    text-transform:uppercase; letter-spacing:0.16em; font-size:0.78rem; font-weight:600;
+    color:var(--gold); margin-bottom:18px; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{ content:""; width:26px; height:1px; background:var(--gold); display:inline-block; }
+  body.show-ar .eyebrow::before{ order:2; }
+  h1{ font-size:2.9rem; line-height:1.12; font-weight:600; margin:0 0 22px; color:var(--ink); }
+  body.show-ar h1{ font-size:3.1rem; line-height:1.3; font-weight:700; }
+  .hero p.lede{ font-size:1.12rem; line-height:1.65; color:var(--muted); max-width:46ch; margin:0 0 32px; }
+  .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; }
+
+  /* manuscript / proofreading-mark signature graphic */
+  .manuscript{
+    background:#faf5e9; border:1px solid var(--paper-line);
+    border-radius:4px; padding:34px 30px;
+    box-shadow:6px 6px 0 var(--paper-deep);
+  }
+  body.show-ar .manuscript{ transform:scaleX(-1); }
+  body.show-ar .manuscript svg{ transform:scaleX(-1); }
+  .manuscript svg{ width:100%; height:auto; display:block; }
+  .draw{ stroke-dasharray:400; stroke-dashoffset:400; animation:draw 1.6s ease forwards; }
+  .draw2{ animation-delay:.3s; }
+  .draw3{ animation-delay:.6s; }
+  .draw4{ animation-delay:.9s; }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+  @media (prefers-reduced-motion:reduce){ .draw{ animation:none; stroke-dashoffset:0; } }
+
+  /* ---------- SECTIONS ---------- */
+  section{ padding:64px 0; }
+  .section-head{ max-width:640px; margin-bottom:44px; }
+  .section-head .eyebrow{ margin-bottom:14px; }
+  h2{ font-size:2.1rem; font-weight:600; color:var(--ink); margin:0 0 14px; line-height:1.2; }
+  body.show-ar h2{ font-weight:700; }
+  .section-head p{ color:var(--muted); font-size:1.05rem; line-height:1.6; margin:0; }
+
+  .divider{ height:1px; background:var(--paper-line); }
+
+  /* approach */
+  .approach{ background:var(--paper-deep); }
+  .approach-grid{ display:grid; grid-template-columns:0.4fr 0.6fr; gap:50px; }
+  @media (max-width:820px){ .approach-grid{ grid-template-columns:1fr; } }
+  .approach-quote{
+    font-family:var(--serif-en); font-size:1.6rem; line-height:1.4; color:var(--ink);
+    border-inline-start:3px solid var(--red); padding-inline-start:22px;
+  }
+  body.show-ar .approach-quote{ font-family:var(--serif-ar); font-size:1.9rem; }
+  .approach-body p{ font-size:1.05rem; line-height:1.75; color:var(--charcoal); margin:0 0 16px; }
+
+  /* services */
+  .service-card{
+    background:#faf5e9; border:1px solid var(--paper-line); border-radius:4px;
+    padding:36px; display:grid; grid-template-columns:1fr 1fr; gap:36px;
+  }
+  @media (max-width:760px){ .service-card{ grid-template-columns:1fr; } }
+  .service-card h3{ font-size:1.4rem; margin:0 0 10px; color:var(--ink); }
+  .service-card > div > p{ color:var(--muted); line-height:1.6; margin:0 0 18px; }
+  .check-list li{ display:flex; gap:12px; padding:10px 0; border-top:1px solid var(--paper-line); font-size:0.98rem; }
+  .check-list li:first-child{ border-top:none; }
+  .check-list svg{ flex-shrink:0; margin-top:3px; }
+
+  /* pricing */
+  .price-table{ width:100%; border-collapse:collapse; background:#faf5e9; border:1px solid var(--paper-line); }
+  .price-table th, .price-table td{ padding:20px 22px; text-align:start; border-bottom:1px solid var(--paper-line); }
+  .price-table thead th{
+    font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--gold);
+    font-weight:700; background:var(--paper-deep);
+  }
+  .price-table tbody tr:last-child td{ border-bottom:none; }
+  .price-table td.rate{ font-family:var(--serif-en); font-size:1.3rem; color:var(--red); font-weight:600; white-space:nowrap; }
+  body.show-ar .price-table td.rate{ font-family:var(--serif-ar); }
+  .price-note{
+    margin-top:20px; padding:18px 22px; border-inline-start:3px solid var(--gold);
+    background:var(--paper-deep); font-size:0.95rem; line-height:1.6; color:var(--charcoal);
+  }
+  .page-def{ display:inline-flex; align-items:center; gap:8px; font-size:0.85rem; color:var(--muted); margin-top:14px; }
+
+  /* turnaround timeline */
+  .turnaround-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  @media (max-width:820px){ .turnaround-grid{ grid-template-columns:1fr; } }
+  .t-card{ background:#faf5e9; border:1px solid var(--paper-line); border-radius:4px; padding:28px; }
+  .t-card .t-time{ font-family:var(--serif-en); font-size:1.7rem; color:var(--ink); margin:0 0 8px; }
+  body.show-ar .t-card .t-time{ font-family:var(--serif-ar); }
+  .t-card p{ color:var(--muted); font-size:0.95rem; line-height:1.55; margin:0; }
+  .t-card.urgent{ border-color:var(--red); }
+  .t-card.urgent .t-time{ color:var(--red); }
+
+  /* process */
+  .process{ background:var(--ink); color:var(--paper); }
+  .process h2{ color:var(--paper); }
+  .process .section-head p{ color:#b8afa0; }
+  .process-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:30px; counter-reset:step; }
+  @media (max-width:820px){ .process-grid{ grid-template-columns:1fr; } }
+  .p-step{ position:relative; padding-inline-start:0; }
+  .p-step .num{ font-family:var(--serif-en); font-size:2.6rem; color:var(--red); margin:0 0 10px; line-height:1; }
+  body.show-ar .p-step .num{ font-family:var(--serif-ar); }
+  .p-step h3{ font-size:1.15rem; margin:0 0 8px; color:var(--paper); }
+  .p-step p{ color:#b8afa0; font-size:0.95rem; line-height:1.6; margin:0; }
+
+  /* contact / cta */
+  .cta-band{ text-align:center; padding:70px 0; }
+  .cta-band h2{ margin-bottom:16px; }
+  .cta-band p{ color:var(--muted); max-width:50ch; margin:0 auto 30px; font-size:1.05rem; }
+  .cta-row{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+
+  footer{
+    border-top:1px solid var(--paper-line); padding:36px 0; font-size:0.88rem; color:var(--muted);
+  }
+  .foot-grid{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+  .foot-brand{ display:flex; align-items:center; gap:8px; font-family:var(--serif-en); font-weight:600; color:var(--ink); }
+  body.show-ar .foot-brand{ font-family:var(--serif-ar); }
+  .foot-contact{ display:flex; align-items:center; gap:10px; }
+  .foot-contact a{ text-decoration:none; color:var(--charcoal); }
+  .foot-contact a:hover{ color:var(--red); }
+
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav wrap">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 20 L15 9 C16.5 7.5 18.5 7.5 20 9 C21.5 10.5 21.5 12.5 20 14 L9 25" stroke="#9c3b3b" stroke-width="1.6" stroke-linecap="round" transform="translate(0,-4)"/>
+        <path d="M3.5 20.5 L6 20.5 L6 18 Z" fill="#9c3b3b"/>
+      </svg>
+      <span lang="en">Qalam</span>
+      <span lang="ar">قلم</span>
+    </div>
+    <nav class="links">
+      <a href="#approach" lang="en">Approach</a>
+      <a href="#approach" lang="ar">نهجنا</a>
+      <a href="#services" lang="en">Services</a>
+      <a href="#services" lang="ar">خدماتنا</a>
+      <a href="#pricing" lang="en">Pricing</a>
+      <a href="#pricing" lang="ar">الأسعار</a>
+      <a href="#turnaround" lang="en">Turnaround</a>
+      <a href="#turnaround" lang="ar">مدة التسليم</a>
+      <a href="#contact" lang="en">Contact</a>
+      <a href="#contact" lang="ar">تواصل معنا</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-toggle">
+        <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+        <button id="btn-ar" onclick="setLang('ar')">AR</button>
+      </div>
+      <a href="https://wa.me/9647711222038" target="_blank" rel="noopener" class="nav-phone" dir="ltr">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="#25D366" style="vertical-align:-2px;margin-inline-end:4px;"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.35 5.06L2 22l5.1-1.33A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.3c-.22.62-1.28 1.18-1.77 1.24-.45.06-1 .08-1.62-.1a13.7 13.7 0 0 1-1.66-.6c-2.92-1.26-4.83-4.18-4.98-4.38-.15-.2-1.19-1.58-1.19-3.02 0-1.44.75-2.14 1.02-2.43.27-.29.58-.36.78-.36h.56c.18 0 .42-.03.65.5.27.62.9 2.14.98 2.29.08.15.13.33.02.53-.1.2-.16.32-.31.5-.15.18-.32.4-.46.54-.15.15-.31.31-.14.6.18.3.79 1.3 1.7 2.1 1.17 1.04 2.16 1.36 2.46 1.51.3.15.47.13.65-.08.18-.2.76-.88.96-1.19.2-.3.4-.25.66-.15.27.1 1.7.8 1.99.95.29.15.48.22.55.34.08.13.08.72-.14 1.34z"/></svg>+964 771 122 2038</a>
+      <a href="#contact" class="btn btn-primary" lang="en">Request a Quote</a>
+      <a href="#contact" class="btn btn-primary" lang="ar">اطلب عرض سعر</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">
+        <span lang="en">Academic Proofreading &amp; Editing</span>
+        <span lang="ar">التدقيق اللغوي والتحرير الأكاديمي</span>
+      </div>
+      <h1 lang="en">Every argument deserves<br>a careful reader.</h1>
+      <h1 lang="ar">كل فكرة أكاديمية تستحق<br>قارئًا متمرسًا يصقلها</h1>
+      <p class="lede" lang="en">Qalam pairs your manuscript with an editorial specialist who reviews, questions, and refines your writing — never rewrites it. Precision editing, in your voice.</p>
+      <p class="lede" lang="ar">في قلم، نقرن نصك بمحرر متخصص يراجع كتابتك ويطرح الأسئلة وينقّحها — دون أن يعيد صياغتها من جديد. تحرير دقيق، بصوتك أنت.</p>
+      <div class="hero-ctas">
+        <a href="#pricing" class="btn btn-primary" lang="en">See Pricing</a>
+        <a href="#pricing" class="btn btn-primary" lang="ar">عرض الأسعار</a>
+        <a href="#contact" class="btn btn-ghost" lang="en">Request a Quote</a>
+        <a href="#contact" class="btn btn-ghost" lang="ar">اطلب عرض سعر</a>
+      </div>
+    </div>
+
+    <div class="manuscript">
+      <svg viewBox="0 0 520 300" xmlns="http://www.w3.org/2000/svg">
+        <!-- lines of "manuscript" text represented abstractly -->
+        <g stroke="#3a352c" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round">
+          <line x1="20" y1="30" x2="480" y2="30"/>
+          <line x1="20" y1="55" x2="440" y2="55"/>
+          <line x1="20" y1="80" x2="300" y2="80"/>
+          <line x1="20" y1="118" x2="470" y2="118"/>
+          <line x1="20" y1="143" x2="360" y2="143"/>
+          <line x1="20" y1="181" x2="480" y2="181"/>
+          <line x1="20" y1="206" x2="420" y2="206"/>
+          <line x1="20" y1="231" x2="250" y2="231"/>
+          <line x1="20" y1="269" x2="460" y2="269"/>
+        </g>
+        <!-- strikethrough mark over part of a line -->
+        <line x1="170" y1="55" x2="290" y2="55" stroke="#9c3b3b" stroke-width="3" class="draw draw2"/>
+        <!-- caret insertion above -->
+        <path d="M225 40 l6 -10 l6 10" fill="none" stroke="#9c3b3b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="draw draw2"/>
+        <!-- circled word -->
+        <ellipse cx="120" cy="143" rx="46" ry="15" fill="none" stroke="#9c3b3b" stroke-width="2.5" class="draw draw3"/>
+        <!-- margin comment squiggle + connector -->
+        <path d="M170 143 C 200 143, 195 160, 230 160" fill="none" stroke="#9c3b3b" stroke-width="1.6" class="draw draw3"/>
+        <text x="234" y="164" font-family="Caveat, cursive" font-size="20" fill="#9c3b3b">clarify?</text>
+        <!-- underline emphasis -->
+        <path d="M60 195 q 90 10 180 0" fill="none" stroke="#9c3b3b" stroke-width="2.5" class="draw draw4"/>
+        <!-- margin bracket -->
+        <path d="M500 110 L 510 110 L 510 155 L 500 155" fill="none" stroke="#9c3b3b" stroke-width="2" class="draw draw4"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="divider wrap"></div>
+
+<!-- APPROACH -->
+<section class="approach" id="approach">
+  <div class="wrap approach-grid">
+    <div>
+      <div class="eyebrow">
+        <span lang="en">Our Approach</span>
+        <span lang="ar">نهجنا</span>
+      </div>
+      <p class="approach-quote" lang="en">We promote your creative independence — we don't replace it.</p>
+      <p class="approach-quote" lang="ar">نصون استقلاليتك الإبداعية — ولا نستبدلها.</p>
+    </div>
+    <div class="approach-body">
+      <p lang="en">Our support services are unique. We take a consultative approach to the editorial development of your language requirements. Our editorial specialists review your manuscript and suggest changes and improvements to your literary style — not only to strengthen your work, but to promote your creative independence as well.</p>
+      <p lang="ar">خدماتنا فريدة من نوعها. نعتمد نهجًا تشاركيًا في التطوير التحريري لمتطلباتك اللغوية. يراجع محررونا المتخصصون نصك، ويقترحون تعديلات وتحسينات على أسلوبك الكتابي — لا لتقوية عملك فحسب، بل لصون استقلاليتك الإبداعية أيضًا.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">
+        <span lang="en">What We Do</span>
+        <span lang="ar">خدماتنا</span>
+      </div>
+      <h2 lang="en">Academic proofreading &amp; editing</h2>
+      <h2 lang="ar">التدقيق والتحرير الأكاديمي</h2>
+      <p lang="en">One focused service, done with care: a specialist editor reads your document closely and works with your language, not against it.</p>
+      <p lang="ar">خدمة واحدة نُتقنها: يقرأ محرر متخصص نصك بعناية، ويعمل مع لغتك لا ضدها.</p>
+    </div>
+
+    <div class="service-card">
+      <div>
+        <h3 lang="en">Manuscript review &amp; edit</h3>
+        <h3 lang="ar">مراجعة النص وتحريره</h3>
+        <p lang="en">Every document is reviewed by an editorial specialist who marks up your file directly, with visible comments explaining the reasoning behind each suggestion — so you stay in control of every change.</p>
+        <p lang="ar">يراجع كل مستند محرر متخصص يعلّق مباشرة على الملف، مع ملاحظات واضحة تشرح سبب كل اقتراح — لتبقى أنت من يقرر كل تعديل.</p>
+      </div>
+      <ul class="check-list">
+        <li>
+          <svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="none" stroke="#a9822f" stroke-width="1.4"/><path d="M5 9l3 3 5-6" fill="none" stroke="#a9822f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span lang="en">Grammar, syntax &amp; language correction</span>
+          <span lang="ar">تصحيح القواعد اللغوية والتراكيب</span>
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="none" stroke="#a9822f" stroke-width="1.4"/><path d="M5 9l3 3 5-6" fill="none" stroke="#a9822f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span lang="en">Style, tone &amp; clarity improvements</span>
+          <span lang="ar">تحسين الأسلوب والوضوح والنبرة</span>
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="none" stroke="#a9822f" stroke-width="1.4"/><path d="M5 9l3 3 5-6" fill="none" stroke="#a9822f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span lang="en">Consultative comments &amp; suggestions</span>
+          <span lang="ar">ملاحظات ومقترحات تحريرية استشارية</span>
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="none" stroke="#a9822f" stroke-width="1.4"/><path d="M5 9l3 3 5-6" fill="none" stroke="#a9822f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span lang="en">Your voice and argument preserved</span>
+          <span lang="ar">الحفاظ الكامل على صوتك وحجتك</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="service-card" style="margin-top:24px;">
+      <div>
+        <h3 lang="en">Human paraphrasing (AI-detection &amp; plagiarism)</h3>
+        <h3 lang="ar">إعادة الصياغة البشرية (كاشفات الذكاء الاصطناعي والاستلال)</h3>
+        <p lang="en">If your text has been flagged by an AI detector or a plagiarism checker, a human editor rewrites the affected passages by hand — restoring originality and your natural voice, not running it through another tool.</p>
+        <p lang="ar">إذا تم تصنيف نصك من قِبل أداة كشف الذكاء الاصطناعي أو أداة كشف الاستلال، يقوم محرر بشري بإعادة صياغة المقاطع المعنية يدويًا — لاستعادة الأصالة وصوتك الطبيعي، دون تمريره عبر أداة أخرى.</p>
+      </div>
+      <ul class="check-list">
+        <li>
+          <svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="none" stroke="#a9822f" stroke-width="1.4"/><path d="M5 9l3 3 5-6" fill="none" stroke="#a9822f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span lang="en">Fully manual rewriting, no automated tools</span>
+          <span lang="ar">إعادة صياغة يدوية بالكامل، دون أي أدوات آلية</span>
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="none" stroke="#a9822f" stroke-width="1.4"/><path d="M5 9l3 3 5-6" fill="none" stroke="#a9822f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span lang="en">Scoped to the passages flagged</span>
+          <span lang="ar">مقتصرة على المقاطع المُعلَّمة فقط</span>
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="none" stroke="#a9822f" stroke-width="1.4"/><path d="M5 9l3 3 5-6" fill="none" stroke="#a9822f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span lang="en">Priced per request — send us your report</span>
+          <span lang="ar">السعر يُحدَّد عند الطلب — أرسل لنا التقرير</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">
+        <span lang="en">Pricing</span>
+        <span lang="ar">الأسعار</span>
+      </div>
+      <h2 lang="en">Simple, per-page pricing</h2>
+      <h2 lang="ar">أسعار واضحة لكل صفحة</h2>
+      <p lang="en">One standard rate for the full review and edit of your academic document.</p>
+      <p lang="ar">سعر ثابت وموحّد لمراجعة مستندك الأكاديمي وتحريره بالكامل.</p>
+    </div>
+
+    <table class="price-table">
+      <thead>
+        <tr>
+          <th lang="en">Service</th>
+          <th lang="ar">الخدمة</th>
+          <th lang="en">Rate</th>
+          <th lang="ar">السعر</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <strong lang="en">Academic document — review &amp; edit</strong>
+            <strong lang="ar">مراجعة وتحرير مستند أكاديمي</strong>
+          </td>
+          <td class="rate">
+            <span lang="en">US$8 / page</span>
+            <span lang="ar">8 دولارات أمريكية / صفحة</span>
+            <br>
+            <span style="font-size:0.85rem;color:var(--muted);font-family:var(--sans-en);" lang="en">IQD 12,500 / page in Iraq</span>
+            <span style="font-size:0.85rem;color:var(--muted);font-family:var(--sans-ar);" lang="ar">12,500 دينار عراقي / صفحة داخل العراق</span>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <strong lang="en">Human paraphrasing — AI-detection &amp; plagiarism</strong>
+            <strong lang="ar">إعادة صياغة بشرية — لتفادي كاشفات الذكاء الاصطناعي والاستلال</strong>
+            <br>
+            <span style="font-size:0.88rem;color:var(--muted);font-family:var(--sans-en);" lang="en">Rewording by a human editor to bring flagged text back to your own voice.</span>
+            <span style="font-size:0.88rem;color:var(--muted);font-family:var(--sans-ar);" lang="ar">إعادة صياغة يدوية بواسطة محرر مختص لإرجاع النص المُعلَّم إلى أسلوبك الخاص.</span>
+          </td>
+          <td class="rate">
+            <span lang="en">Price upon request</span>
+            <span lang="ar">السعر عند الطلب</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="page-def">
+      <span lang="en">◆ A page is approximately 450 words.</span>
+      <span lang="ar">◆ تُقدَّر الصفحة الواحدة بنحو 450 كلمة.</span>
+    </div>
+
+    <div class="price-note">
+      <span lang="en">Unless requested, we do not review or charge for sections containing tables, figures, or reference lists.</span>
+      <span lang="ar">ما لم يُطلب خلاف ذلك، لا نراجع الأقسام التي تحتوي على جداول أو أشكال أو قوائم مراجع، ولا تُحتسب ضمن الرسوم.</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider wrap"></div>
+
+<!-- TURNAROUND -->
+<section id="turnaround">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">
+        <span lang="en">Turnaround</span>
+        <span lang="ar">مدة التسليم</span>
+      </div>
+      <h2 lang="en">How quickly you'll hear back</h2>
+      <h2 lang="ar">متى سنعيد إليك النص</h2>
+    </div>
+
+    <div class="turnaround-grid">
+      <div class="t-card">
+        <div class="t-time" lang="en">72 hours</div>
+        <div class="t-time" lang="ar">72 ساعة</div>
+        <p lang="en">Standard turnaround for MS Word documents of 16 pages or less.</p>
+        <p lang="ar">المدة القياسية لمستندات MS Word التي لا تتجاوز 16 صفحة.</p>
+      </div>
+      <div class="t-card">
+        <div class="t-time" lang="en">Scheduled</div>
+        <div class="t-time" lang="ar">حسب الجدولة</div>
+        <p lang="en">Documents over 16 pages, or in PDF format, are scheduled on a per-file basis.</p>
+        <p lang="ar">تُحدَّد مواعيد المستندات التي تتجاوز 16 صفحة، أو بصيغة PDF، لكل ملف على حدة.</p>
+      </div>
+      <div class="t-card urgent">
+        <div class="t-time" lang="en">Urgent</div>
+        <div class="t-time" lang="ar">طلب عاجل</div>
+        <p lang="en">Need it sooner? We offer an urgent service — special rates apply. Contact us for details.</p>
+        <p lang="ar">هل تحتاج إليه في وقت أقرب؟ نوفر خدمة عاجلة تُطبَّق عليها أسعار خاصة. تواصل معنا لمعرفة التفاصيل.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" style="color:#d9b46a;">
+        <span lang="en">How It Works</span>
+        <span lang="ar">كيف نعمل</span>
+      </div>
+      <h2 lang="en">Three steps, start to finish</h2>
+      <h2 lang="ar">ثلاث خطوات من البداية إلى النهاية</h2>
+    </div>
+    <div class="process-grid">
+      <div class="p-step">
+        <div class="num">01</div>
+        <h3 lang="en">Send your manuscript</h3>
+        <h3 lang="ar">أرسل مخطوطتك</h3>
+        <p lang="en">Share your document with us in MS Word or PDF format, along with any specific requirements.</p>
+        <p lang="ar">شاركنا مستندك بصيغة MS Word أو PDF، مع أي متطلبات خاصة تودّ إخبارنا بها.</p>
+      </div>
+      <div class="p-step">
+        <div class="num">02</div>
+        <h3 lang="en">We review &amp; edit</h3>
+        <h3 lang="ar">نراجعه ونحرره</h3>
+        <p lang="en">An editorial specialist reads closely and marks up language, style, and clarity — with visible, explained comments.</p>
+        <p lang="ar">يقرأ محرر متخصص نصك بعناية، ويعلّق على اللغة والأسلوب والوضوح مع ملاحظات مشروحة وواضحة.</p>
+      </div>
+      <div class="p-step">
+        <div class="num">03</div>
+        <h3 lang="en">You receive &amp; decide</h3>
+        <h3 lang="ar">تستلم وتقرر</h3>
+        <p lang="en">Your edited file comes back with tracked changes and comments — every suggestion stays yours to accept.</p>
+        <p lang="ar">يعود إليك الملف مع التعديلات المتتبعة والتعليقات — وتبقى الكلمة الأخيرة لك في قبول أي اقتراح.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / CONTACT -->
+<section class="cta-band" id="contact">
+  <div class="wrap">
+    <h2 lang="en">Ready to have your work read closely?</h2>
+    <h2 lang="ar">هل أنت جاهز لجعل نصك يُقرأ بعناية؟</h2>
+    <p lang="en">Send us your manuscript and page count, and we'll confirm your quote and turnaround time.</p>
+    <p lang="ar">أرسل لنا مخطوطتك وعدد صفحاتها، وسنؤكد لك السعر ومدة التسليم.</p>
+    <div class="cta-row">
+      <a href="mailto:hassan@kb.institute" class="btn btn-primary">hassan@kb.institute</a>
+      <a href="https://wa.me/9647711222038" target="_blank" rel="noopener" class="btn btn-ghost">WhatsApp: +964 771 122 2038</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M4 20 L15 9 C16.5 7.5 18.5 7.5 20 9 C21.5 10.5 21.5 12.5 20 14 L9 25" stroke="#9c3b3b" stroke-width="1.6" stroke-linecap="round" transform="translate(0,-4)"/></svg>
+      <span lang="en">Qalam Editorial</span>
+      <span lang="ar">قلم للتحرير الأكاديمي</span>
+    </div>
+    <div>
+      <span lang="en">© 2026 Qalam Editorial. Academic proofreading &amp; editing.</span>
+      <span lang="ar">© 2026 قلم للتحرير الأكاديمي. التدقيق والتحرير الأكاديمي.</span>
+    </div>
+    <div class="foot-contact">
+      <a href="mailto:hassan@kb.institute">hassan@kb.institute</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://wa.me/9647711222038" target="_blank" rel="noopener" dir="ltr">+964 771 122 2038</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function setLang(lang){
+    const body = document.body;
+    if(lang === 'ar'){
+      body.classList.add('show-ar');
+      document.documentElement.setAttribute('lang','ar');
+      document.documentElement.setAttribute('dir','rtl');
+      document.getElementById('btn-ar').classList.add('active');
+      document.getElementById('btn-en').classList.remove('active');
+    } else {
+      body.classList.remove('show-ar');
+      document.documentElement.setAttribute('lang','en');
+      document.documentElement.setAttribute('dir','ltr');
+      document.getElementById('btn-en').classList.add('active');
+      document.getElementById('btn-ar').classList.remove('active');
+    }
+  }
+</script>
+
+</body>
+</html>
